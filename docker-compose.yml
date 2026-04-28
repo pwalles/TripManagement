@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: trip_management_db
+    env_file: .env
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=trip_db
+    ports:
+      - "5432:5432"
