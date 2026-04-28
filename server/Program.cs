@@ -5,17 +5,36 @@ using TripManagement.Models;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
+//Connecting to the database
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(connectionString));
 
+//Threading a connection between Net and React
+builder.Services.AddCors(options => {
+    options.AddPolicy("AllowReact", policy => {
+        policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader();
+    });
+});
+
 var app = builder.Build();
+
+//Building the tables for the first time
+using(var scope = app.Services.CreateScope()){
+    var services = scope.ServiceProvider;
+    try{
+        var context = services.GetRequiredService<ApplicationDbContext>();
+        context.Database.EnsureCreated();
+    }
+    catch(Exception ex){
+        Console.WriteLine($"An error occurred while creating the DB: {ex.Message}");
+    }
+}
 
 //Error handling
 if(app.Environment.IsDevelopment())
@@ -39,7 +58,7 @@ else
     });
 }
 
-
+app.UseCors("AllowReact");
 app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
