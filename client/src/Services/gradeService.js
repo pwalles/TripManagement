@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:5010/api";
+import { BASE_URL, handleResponse } from "./apiUtils";
 const GRADE_URL = `${BASE_URL}/grade`;
 
 //The gradeService includes methods to fetch all grades and fetch a specific grade by ID.
@@ -15,13 +15,3 @@ export const gradeService = {
         return handleResponse(response, `failed to fetch grade with id ${id}`);
     }
 };
-
-//Handles API responses and errors
-async function handleResponse(response, errorMessage) {
-    if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.message || errorMessage);
-    }
-
-    return await response.json();
-}

@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:5010/api";
+import { BASE_URL, handleResponse } from "./apiUtils";
 const STUDENT_URL = `${BASE_URL}/student`;
 
 /*The studentService includes methods to fetch all students,
@@ -27,13 +27,3 @@ export const studentService = {
         return handleResponse(response, "failed to create student");
     }
 };
-
-//Handles API responses and errors
-async function handleResponse(response, errorMessage) {
-    if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.message || errorMessage);
-    }
-
-    return await response.json();
-}

@@ -36,6 +36,19 @@ public class TeacherController: ControllerBase
         return teacher;
     }
 
+    // Read a teacher by identity number
+    [HttpGet("byIdentity/{identityNumber}")]
+    public async Task<ActionResult<Teacher>> GetTeacherByIndentityNumber(string identityNumber)
+    {
+        var teacher = await _context.Teachers
+            .FirstOrDefaultAsync(t => t.IdentityNumber == identityNumber);
+        if (teacher == null)
+        {
+            return NotFound($"Teacher with Identity Number {identityNumber} not found");
+        }
+        return teacher;
+    }
+
     // Read a teacher by ID
     [HttpGet("{id}/students")]
     public async Task<ActionResult<IEnumerable<Student>>> GetStudentsByTeacher(int id)
@@ -55,18 +68,10 @@ public class TeacherController: ControllerBase
     [HttpPost] 
     public async Task<ActionResult<Teacher>> CreateTeacher(Teacher teacher)
     {
-        if(!string.IsNullOrWhiteSpace(teacher.GradeName))
-        {
-            var existingGrade = await _context.Grades.
-            FirstOrDefaultAsync(g => g.Name == teacher.GradeName);
-            if(existingGrade == null)
-            {
-                existingGrade = new Grade { Name = teacher.GradeName };
-                _context.Grades.Add(existingGrade);
-                await _context.SaveChangesAsync();
-            }
+        var exists = await _context.Grades.AnyAsync(g=>g.Id == teacher.GradeId);
 
-            teacher.GradeId = existingGrade.Id;
+        if(!exists){
+            return BadRequest($"Grade with ID {teacher.GradeId} does not exist");
         }
 
         _context.Teachers.Add(teacher);

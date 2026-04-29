@@ -36,82 +36,111 @@ namespace TripManagement.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Grades");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "ו1"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "ו2"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "ו3"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "ו4"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "ו5"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Name = "ו6"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Name = "ו7"
+                        });
+                });
+
+            modelBuilder.Entity("TripManagement.Models.Person", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Discriminator")
+                        .IsRequired()
+                        .HasMaxLength(8)
+                        .HasColumnType("character varying(8)");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("IdentityNumber")
+                        .IsRequired()
+                        .HasMaxLength(9)
+                        .HasColumnType("character varying(9)");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdentityNumber")
+                        .IsUnique();
+
+                    b.ToTable("Persons");
+
+                    b.HasDiscriminator().HasValue("Person");
+
+                    b.UseTphMappingStrategy();
                 });
 
             modelBuilder.Entity("TripManagement.Models.Student", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("FirstName")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.HasBaseType("TripManagement.Models.Person");
 
                     b.Property<int>("GradeId")
                         .HasColumnType("integer");
 
-                    b.Property<string>("GradeName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("IdentityNumber")
-                        .IsRequired()
-                        .HasMaxLength(9)
-                        .HasColumnType("character varying(9)");
-
-                    b.Property<string>("LastName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
                     b.HasIndex("GradeId");
 
-                    b.HasIndex("IdentityNumber")
-                        .IsUnique();
-
-                    b.ToTable("Students");
+                    b.HasDiscriminator().HasValue("Student");
                 });
 
             modelBuilder.Entity("TripManagement.Models.Teacher", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("FirstName")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.HasBaseType("TripManagement.Models.Person");
 
                     b.Property<int>("GradeId")
                         .HasColumnType("integer");
 
-                    b.Property<string>("GradeName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("IdentityNumber")
-                        .IsRequired()
-                        .HasMaxLength(9)
-                        .HasColumnType("character varying(9)");
-
-                    b.Property<string>("LastName")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
                     b.HasIndex("GradeId");
 
-                    b.HasIndex("IdentityNumber")
-                        .IsUnique();
+                    b.ToTable("Persons", t =>
+                        {
+                            t.Property("GradeId")
+                                .HasColumnName("Teacher_GradeId");
+                        });
 
-                    b.ToTable("Teachers");
+                    b.HasDiscriminator().HasValue("Teacher");
                 });
 
             modelBuilder.Entity("TripManagement.Models.Student", b =>

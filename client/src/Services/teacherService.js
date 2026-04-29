@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:5010/api";
+import { BASE_URL, handleResponse } from "./apiUtils";
 const TEACHER_URL = `${BASE_URL}/teacher`;
 
 /*The teacherService includes methods to fetch all teachers, fetch a specific teacher by ID,
@@ -19,6 +19,12 @@ export const teacherService = {
         return handleResponse(response, `failed to fetch teacher with id ${id}`);
     },
 
+    //Returns a specific teacher by identity number
+    GetTeacherByIndentityNumber: async (identityNumber) => {
+        const response = await fetch(`${TEACHER_URL}/byIdentity/${identityNumber}`);
+        return handleResponse(response, `failed to fetch teacher with id ${identityNumber}`);
+    },
+
     //Returns students associated with a specific teacher
     GetStudentsByTeacher: async (teacherId) => {
         const response = await fetch(`${TEACHER_URL}/${teacherId}/students`);
@@ -35,13 +41,3 @@ export const teacherService = {
         return handleResponse(response, "failed to create teacher");
     }
 };
-
-//Handles API responses and errors
-async function handleResponse(response, errorMessage) {
-    if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.message || errorMessage);
-    }
-
-    return await response.json();
-}

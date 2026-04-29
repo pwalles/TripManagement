@@ -6,7 +6,7 @@ namespace TripManagement.Models;
 /// </summary>
 public class Grade
 {
-    public int Id {get; private set;}
+    public int Id {get; set;}
     [Required]
     public string Name {get; set;} = string.Empty;
 
