@@ -70,6 +70,9 @@ namespace TripManagement.Migrations
 
                     b.HasIndex("GradeId");
 
+                    b.HasIndex("IdentityNumber")
+                        .IsUnique();
+
                     b.ToTable("Students");
                 });
 
@@ -104,6 +107,9 @@ namespace TripManagement.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("GradeId");
+
+                    b.HasIndex("IdentityNumber")
+                        .IsUnique();
 
                     b.ToTable("Teachers");
                 });
