@@ -71,10 +71,18 @@ const TeacherDashboard = ({ teacher, onLogout }) => {
                     const MAX_LNG = 35.2390;
 
                     //Calculating the size of the displacement
+                    // Calculating the size of the displacement
                     const minMove = 0.00009; 
                     const maxMove = 0.0009; 
-                    const latDistance = Math.random() * (maxMove - minMove) + minMove;
-                    const lngDistance = Math.random() * (maxMove - minMove) + minMove;
+
+                    const latDirection = Math.random() > 0.5 ? 1 : -1;
+                    const lngDirection = Math.random() > 0.5 ? 1 : -1;
+
+                    const latDistance = (Math.random() * (maxMove - minMove) + minMove) * latDirection;
+                    const lngDistance = (Math.random() * (maxMove - minMove) + minMove) * lngDirection;
+
+                    const nextLatRaw = currentLat + latDistance;
+                    const nextLngRaw = currentLng + lngDistance;
 
                     const nextLat = Math.max(MIN_LAT, Math.min(MAX_LAT, nextLatRaw));
                     const nextLng = Math.max(MIN_LNG, Math.min(MAX_LNG, nextLngRaw));
