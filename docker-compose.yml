@@ -28,3 +28,13 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - ConnectionStrings__DefaultConnection=Host=db;Database=trip_db;Username=postgres;Password=${DB_PASSWORD}
+
+  frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: trip_management_frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend

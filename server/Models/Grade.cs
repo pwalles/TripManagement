@@ -10,5 +10,6 @@ public class Grade
     [Required]
     public string Name {get; set;} = string.Empty;
 
+    public ICollection<Teacher> Teachers { get; set; } = new List<Teacher>();
     public List<Student> Students {get; set;} = new();
 }

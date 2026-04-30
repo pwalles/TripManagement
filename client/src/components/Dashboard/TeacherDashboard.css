@@ -1,7 +1,7 @@
 /*General design*/
 .dashboard-wrapper {
     width: 100vw;
-    height: 100vh;
+    min-height: 100vh;
     background-color: #f9fbeb;
     display: flex;
     flex-direction: column;
@@ -65,7 +65,7 @@
 }
 
 .dashboard-main {
-    padding: 40px;
+    padding: 20px 40px;
 }
 
 .header-actions {
@@ -155,4 +155,37 @@
     padding: 30px !important;
     color: #95a5a6;
     font-style: italic;
+}
+
+.map-card-container {
+    margin-top: 0; 
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #e1e8ed;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    height: auto;
+}
+
+.map-frame {
+    border-radius: 8px;
+    overflow: hidden; 
+    border: 1px solid #f1f3f5;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr; 
+    gap: 30px;
+    align-items: start;
+}
+
+.leaflet-container {
+    height: 70vh !important; 
+    width: 100%;
+}
+
+.map-side {
+    position: sticky;
+    top: 20px;
 }

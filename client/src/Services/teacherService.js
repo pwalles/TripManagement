@@ -31,6 +31,19 @@ export const teacherService = {
         return handleResponse(response, `failed to fetch students`);
     },
 
+    //Return student location
+    GetStudentsSync: async (identityNumber) => {
+        const response = await fetch(`${TEACHER_URL}/sync-by-identity/${identityNumber}`, {
+            method: 'GET',
+            headers: {
+                'Cache-Control': 'no-cache',
+                'Pragma': 'no-cache'
+            },
+            cache: 'no-store' 
+        });
+        return handleResponse(response, `failed to sync students' locations`);
+    },
+
     //Creates a new teacher
     CreateTeacher: async (teacherData) => {
         const response = await fetch(TEACHER_URL, {

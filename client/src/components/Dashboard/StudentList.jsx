@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { teacherService } from "../../Services/teacherService";
 
 //The component displays a list of student data in the teacher's class.
-const StudentList = ({ teacherId }) => {
+const StudentList = ({ teacherId, onDataLoaded }) => {
     const [students, setStudents] = useState([]);
     const [loading, setLoading] = useState(true);
 
@@ -12,6 +12,9 @@ const StudentList = ({ teacherId }) => {
             try {
                 const data = await teacherService.GetStudentsByTeacher(teacherId);
                 setStudents(data);
+
+                if (onDataLoaded) 
+                    onDataLoaded(data);
             } catch (err) {
                 console.error("שגיאה בטעינת תלמידות:", err);
             } finally {
@@ -19,7 +22,7 @@ const StudentList = ({ teacherId }) => {
             }
         };
         if (teacherId) loadStudents();
-    }, [teacherId]);
+    }, [teacherId, onDataLoaded]);
 
     return (
         <div className="table-section">

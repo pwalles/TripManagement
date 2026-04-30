@@ -78,4 +78,22 @@ public class TeacherController: ControllerBase
         await _context.SaveChangesAsync();
         return CreatedAtAction(nameof(GetTeacher), new { id = teacher.Id }, teacher);
     }
+
+    //Returns the locations of his students
+    [HttpGet("sync-by-identity/{identityNumber}")]
+    public async Task<ActionResult> GetStudentsSyncByIdentity(string identityNumber)
+    {
+        var syncData = await _context.Students
+            .Where(s => s.Grade.Teachers.Any(t => t.IdentityNumber == identityNumber))
+            .Select(s => new {
+                s.IdentityNumber, 
+                Location = _context.StudentLastLocations
+                    .Where(l => l.StudentIdentityNumber == s.IdentityNumber)
+                    .Select(l => new { l.Latitude, l.Longitude, l.LastUpdate })
+                    .FirstOrDefault()
+            })
+            .ToListAsync();
+
+        return Ok(syncData);
+    }
 }
