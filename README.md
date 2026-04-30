@@ -20,5 +20,7 @@ The platform facilitates registration for students and teachers, provides a cent
    ```
 5. Open the terminal in Visual Code and run the following command to start the container
     ```bash
-       docker-compose up --build -d
+    docker-compose up --build -d
     ```
+6. Open the web browser in the application: `http://localhost:5173`
+
