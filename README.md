@@ -39,7 +39,7 @@ Teacher Dashboard & Live Map
 When a teacher accesses their personal dashboard, they can view a table of their assigned students alongside an interactive map displaying the students' real-time locations.![Dashboard page](./screenshots/Dashboard.png)
 
 By clicking on a student's location marker, the teacher can view the exact time of the last location update
-![UpdateLast page](./screenshots/updateLast.png)
+![lastUpdate page](./screenshots/lastUpdate.png)
 
 Teachers also have the option to view a complete directory of all other teachers registered for the trip
-![Teachers page](./screenshots/teachers.png)
+![teachers page](./screenshots/teachers.png)
