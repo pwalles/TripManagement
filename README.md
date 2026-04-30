@@ -24,3 +24,22 @@ The platform facilitates registration for students and teachers, provides a cent
     ```
 6. Open the web browser in the application: `http://localhost:5173`
 
+# Website Usage
+Home Page
+Upon entering the site, the home page provides three options: student registration, teacher registration, and teacher login
+![Home-page](./screenshots/home.png)
+
+Registration & Login
+Users can create a new account or log in to an existing one
+![Registration page](./screenshots/register.png)
+
+![Registration page](./screenshots/login.png)
+
+Teacher Dashboard & Live Map
+When a teacher accesses their personal dashboard, they can view a table of their assigned students alongside an interactive map displaying the students' real-time locations.![Dashboard page](./screenshots/Dashboard.png)
+
+By clicking on a student's location marker, the teacher can view the exact time of the last location update
+![UpdateLast page](./screenshots/updateLast.png)
+
+Teachers also have the option to view a complete directory of all other teachers registered for the trip
+![Teachers page](./screenshots/teachers.png)
