@@ -3,7 +3,7 @@ A robust management system designed for teachers to oversee and track school tri
 The platform facilitates registration for students and teachers, provides a centralized dashboard for classroom management, and features a live tracking system for student safety.
 
 # Technologies
-* Postgres Sql
+* Docker
 * C#
 * .Net
 * PostgreSql
@@ -17,3 +17,8 @@ The platform facilitates registration for students and teachers, provides a cent
 4.  Inside the `.env` file, add the following line and set a password of your choice:
    ```env
    DB_PASSWORD=your_password_here
+   ```
+5. Open the terminal in Visual Code and run the following command to start the container
+    ```bash
+       docker-compose up --build -d
+    ```
